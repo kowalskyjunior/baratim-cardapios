@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19150f">
+  <meta name="description" content="Gerador de cardápios da Baratim Distribuidora.">
+  <title>Baratim | Gerador de Cardápios</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Baratim início">
+      <span class="brand-mark">B</span>
+      <span><strong>BARATIM</strong><small>DISTRIBUIDORA</small></span>
+    </a>
+    <button class="ghost-button" id="teamAccess" type="button">Acesso da equipe</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">GERADOR DE CARDÁPIOS</p>
+      <h1>Seu cardápio.<br><span>Pronto em minutos.</span></h1>
+      <p>Digite os pratos, coloque os preços quando necessário e gere a arte pronta para compartilhar.</p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel editor">
+        <div class="section-title">
+          <div><p class="eyebrow">PASSO 01</p><h2>Monte o cardápio</h2></div>
+          <span class="count" id="dishCount">0 pratos</span>
+        </div>
+        <div class="field-labels"><span>Nome do prato</span><span>Preço (opcional)</span><span></span></div>
+        <div id="dishList" class="dish-list"></div>
+        <button id="addDish" class="add-button" type="button">＋ Adicionar prato</button>
+        <p class="hint">Deixe o preço vazio para não mostrar valor. Máximo de 8 pratos por cardápio.</p>
+        <div class="divider"></div>
+        <div class="style-row"><div><strong>Identidade visual Baratim</strong><small>Fundo amadeirado · preto e amarelo · fotos realistas</small></div><span class="tag">PADRÃO</span></div>
+        <button id="generate" class="primary-button" type="button">✦ Gerar cardápio</button>
+        <p class="fine-print">Cada prato gera uma imagem por IA e pode gerar custo na conta da OpenAI.</p>
+      </section>
+
+      <section class="panel preview">
+        <div class="section-title">
+          <div><p class="eyebrow">PASSO 02</p><h2>Sua arte</h2></div>
+          <span class="tag">PNG · VERTICAL</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🍽</div>
+          <strong>Sua arte aparecerá aqui</strong>
+          <p>Adicione os pratos e clique em “Gerar cardápio”.</p>
+        </div>
+        <div id="loadingState" class="loading-state" hidden>
+          <div class="spinner"></div>
+          <strong>Preparando seu cardápio…</strong>
+          <p id="loadingMessage">Gerando fotos dos pratos.</p>
+          <div class="progress"><span id="progressBar"></span></div>
+          <small id="progressText">0 de 0</small>
+        </div>
+        <div id="resultState" hidden>
+          <img id="posterPreview" alt="Prévia do cardápio da Baratim">
+          <div class="result-actions">
+            <button id="download" class="primary-button" type="button">↓ Baixar PNG</button>
+            <button id="share" class="secondary-button" type="button">↗ Compartilhar</button>
+          </div>
+          <p class="fine-print center">Confira os nomes e preços antes de compartilhar.</p>
+        </div>
+        <div id="errorBox" class="error" role="alert" hidden></div>
+      </section>
+    </section>
+    <footer><span>BARATIM DISTRIBUIDORA</span><span>Comida boa, todo dia!</span></footer>
+  </main>
+
+  <dialog id="passwordDialog">
+    <div class="dialog-mark">B</div>
+    <p class="eyebrow">ACESSO COMPARTILHADO</p>
+    <h2>Senha da equipe</h2>
+    <p class="dialog-copy">Informe a senha compartilhada para liberar a geração.</p>
+    <label for="teamPassword">Senha</label>
+    <input id="teamPassword" type="password" autocomplete="current-password" placeholder="Senha da equipe">
+    <div class="dialog-actions">
+      <button id="cancelPassword" class="secondary-button" type="button">Cancelar</button>
+      <button id="savePassword" class="primary-button" type="button">Continuar</button>
+    </div>
+    <p id="passwordHint" class="fine-print">A senha fica salva somente nesta sessão do navegador.</p>
+  </dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>
