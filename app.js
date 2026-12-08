@@ -358,7 +358,7 @@ $("#addDish").addEventListener("click", () => addDish());
 $("#generate").addEventListener("click", generateMenu);
 $("#teamAccess").addEventListener("click", async () => { await askPassword(true); });
 
-$("#savePassword").addEventListener("click", () => {});
+
 $("#cancelPassword").addEventListener("click", () => { if ($("#passwordDialog").open) $("#passwordDialog").close(); });
 
 $("#download").addEventListener("click", () => {
