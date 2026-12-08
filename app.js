@@ -1,5 +1,4 @@
 const CONFIG = {
-  workerUrl: "https://SEU-WORKER.seu-subdominio.workers.dev",
   maxDishes: 8,
   businessName: "BARATIM DISTRIBUIDORA",
   slogan: "Comida boa, todo dia!",
@@ -136,10 +135,7 @@ function askPassword(force = false) {
 }
 
 async function requestDishImage(dish, password) {
-  if (CONFIG.workerUrl.includes("SEU-WORKER")) {
-    throw new Error("Configure a URL do Cloudflare Worker no início do arquivo app.js.");
-  }
-  const response = await fetch(CONFIG.workerUrl.replace(/\/$/, "") + "/generate-image", {
+  const response = await fetch("/api/generate-image", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -150,7 +146,7 @@ async function requestDishImage(dish, password) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload.error || "Falha ao gerar a foto de " + dish.name + ".");
   if (!payload.image) throw new Error("A IA não retornou uma imagem para " + dish.name + ".");
-  return "data:image/png;base64," + payload.image;
+  return "data:" + (payload.mimeType || "image/jpeg") + ";base64," + payload.image;
 }
 
 function roundedRect(ctx, x, y, width, height, radius) {
