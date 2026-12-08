@@ -1,4 +1,0 @@
-# Copie para .dev.vars apenas para testes locais. Nunca faça commit de .dev.vars.
-OPENAI_API_KEY="sua-chave-da-openai"
-APP_PASSWORD="senha-forte-da-equipe"
-ALLOWED_ORIGIN="http://127.0.0.1:5500"
